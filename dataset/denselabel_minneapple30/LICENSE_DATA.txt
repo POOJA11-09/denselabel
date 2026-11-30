@@ -1,0 +1,6 @@
+Images: MinneApple (Haeni, Roy, Isler, University of Minnesota), http://hdl.handle.net/11299/206575
+License of the images: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (CC BY-NC-SA 3.0 US)
+https://creativecommons.org/licenses/by-nc-sa/3.0/us/
+
+Annotations (annotations/instances.json, labels/*.txt) were created with DenseLabel and are released under the
+same licence (CC BY-NC-SA 3.0 US), as required by the ShareAlike term.

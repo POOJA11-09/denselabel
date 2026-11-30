@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Same rule as src/lib/base.ts: make relative asset URLs resolve against the app root,
+      // also on deep links (/images/5) and behind a JupyterHub proxy (/user/x/proxy/8000/).
+      (function () {
+        var m = location.pathname.match(/^(.*?\/proxy\/\d+\/)/);
+        document.write('<base href="' + (m ? m[1] : "/") + '">');
+      })();
+    </script>
+    <title>DenseLabel – AI-assisted annotation</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

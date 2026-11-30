@@ -1,0 +1,90 @@
+# DenseLabel - one command: `docker compose up --build`, then open http://localhost:8080
+# On a machine with an NVIDIA GPU add the GPU override:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+name: denselabel
+
+x-backend: &backend
+  build:
+    context: ./backend
+    args:
+      # PyTorch wheel index; CPU-only machines can use https://download.pytorch.org/whl/cpu
+      TORCH_INDEX_URL: ${TORCH_INDEX_URL:-https://download.pytorch.org/whl/cu126}
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgresql+psycopg2://denselabel:denselabel@db:5432/denselabel
+    REDIS_URL: redis://redis:6379/0
+    DATA_DIR: /data
+  volumes:
+    - appdata:/data
+    - ./eval:/eval
+    - ./scripts:/scripts
+    - ./data:/workspace/data
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_started
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: denselabel
+      POSTGRES_PASSWORD: denselabel
+      POSTGRES_DB: denselabel
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U denselabel"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  backend:
+    <<: *backend
+    image: denselabel-backend
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  worker:
+    <<: *backend
+    image: denselabel-backend
+    command: ["python", "worker.py", "default"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  trainer:
+    <<: *backend
+    image: denselabel-backend
+    command: ["python", "worker.py", "training"]
+    shm_size: "2gb"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  appdata:
+  pgdata:

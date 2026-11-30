@@ -1,0 +1,23 @@
+# Requirements for running WITHOUT Docker (e.g. a JupyterHub lab with Python 3.11).
+# Ranges instead of exact pins so pip can pick wheels for the local Python version.
+# torch/torchvision are installed by scripts/setup_lab.sh from the CUDA wheel index.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.7
+pydantic-settings>=2.2
+python-multipart>=0.0.9
+sqlalchemy>=2.0.30
+alembic>=1.13
+redis>=5.0
+rq>=1.16
+numpy>=1.26
+pillow>=10.3
+opencv-python-headless>=4.9
+pycocotools>=2.0.7
+scipy>=1.12
+pandas>=2.1
+matplotlib>=3.8
+transformers>=5.0
+huggingface_hub>=0.30
+pytest>=8
+httpx>=0.27

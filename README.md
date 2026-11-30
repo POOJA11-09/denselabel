@@ -10,7 +10,7 @@ The tool was built for scenes with many objects of the same kind, where drawing 
 hand takes the longest (apples on a tree, grape clusters, items on a shelf), but nothing in it is
 tied to one domain: the label names you type are the text prompts of the model.
 
-AI Vision 1 exam project · SRH University Heidelberg · Pooja Chandrappa · November 2026
+AI Vision project · SRH University Heidelberg · Pooja Chandrappa · November 2026
 
 ---
 
